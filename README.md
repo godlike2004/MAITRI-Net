@@ -1,6 +1,6 @@
 # MAITRI-Net - Multimodal AI Assistant for Astronaut Well-Being
 
-An offline-capable academic prototype implementing the six-layer **MAITRI-Net** architecture
+A personal project: an offline-capable prototype implementing the six-layer **MAITRI-Net** architecture
 (sensing → preprocessing → encoders → multi-task prediction + guided distillation → policy/intervention → presentation/storage),
 with a FastAPI backend, a React **AURA** dashboard, and a production web-app layer: **login, roles (Astronaut / Ground Control / Admin), a SQL database (PostgreSQL in Docker, SQLite for development) and one-command Docker deployment** - see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 

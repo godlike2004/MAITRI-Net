@@ -53,7 +53,7 @@ def health(request: Request, user: dict = Depends(active_user)):
     return dict(status="ok", user=dict(name=user["name"], role=user["role"]), mode=p.mode, session_id=p.session_id,
                 internet=_internet(), offline_capable=True, ollama=p.chat.ollama_available(),
                 ollama_model=settings.ollama_model, models=p.model_status(), time=time.time(),
-                disclaimer="Prototype for academic demonstration. Not a medical device.")
+                disclaimer="Prototype for demonstration. Not a medical device.")
 
 
 # ---------------------------------------------------------------- sessions

@@ -62,7 +62,7 @@ export default function LoginPage() {
 
         <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
           <ShieldCheck size={12} className="text-emerald-400" />
-          Local processing - academic prototype, not a medical device.
+          Local processing - prototype, not a medical device.
         </p>
       </div>
     </main>

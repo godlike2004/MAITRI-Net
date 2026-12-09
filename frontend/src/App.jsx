@@ -50,7 +50,7 @@ function Layout() {
       </nav>
       <Outlet context={{ tel, series, setSeries, connected }} />
       <footer className="pb-2 text-center text-[11px] text-slate-600">
-        MAITRI-Net academic prototype - estimates only; not a medical device or clinical service.
+        MAITRI-Net prototype - estimates only; not a medical device or clinical service.
       </footer>
     </div>
   )

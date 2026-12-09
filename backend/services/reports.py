@@ -81,7 +81,7 @@ def pdf_bytes(db, session_id=None, label=""):
                             bottomMargin=16 * mm, title="MAITRI session report")
     el = [Paragraph("MAITRI - Session Report", st["Title"]),
           Paragraph(f"Crew member: {label or 'n/a'} &nbsp;|&nbsp; Generated: {_fmt(time.time())}", st["Normal"]),
-          Paragraph("<i>Prototype estimates for academic demonstration. Not a medical or clinical assessment.</i>",
+          Paragraph("<i>Prototype estimates for demonstration. Not a medical or clinical assessment.</i>",
                     st["Normal"]), Spacer(1, 8)]
     if s["samples"] == 0:
         el.append(Paragraph("No readings recorded yet.", st["Normal"]))
