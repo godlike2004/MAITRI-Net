@@ -109,7 +109,7 @@ Policy: relaxed > 0.70 · moderate 0.40–0.70 · stress < 0.40
 Alerts · AI companion · Dashboard · Ground Control · Database · Reports
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module mapping and [docs/API.md](docs/API.md) for the endpoints.
+See [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for a plain-language walkthrough, [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module mapping and [docs/API.md](docs/API.md) for the endpoints.
 
 ---
 
@@ -276,6 +276,12 @@ MAITRI-Net/
 
 ## 📜 Third-party model licences
 YuNet (MIT), HSEmotion (Apache-2.0), SUPERB-ER wav2vec2 (Apache-2.0), audeering wav2vec2 A/V/D (CC-BY-NC-SA-4.0, non-commercial). See [models/README.md](models/README.md).
+
+---
+
+## 🤝 Contributing
+
+Ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [MIT License](LICENSE) (note the separate licences of the pretrained models above).
 
 ---
 
