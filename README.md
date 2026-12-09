@@ -7,6 +7,22 @@ with a FastAPI backend, a React **AURA** dashboard, and a production web-app lay
 > **Not a medical device.** All outputs are estimates from a prototype. EPI thresholds are configurable demo values, not
 > medically validated boundaries. The conversational assistant is CBT-*inspired* supportive guidance, not clinical treatment.
 
+## Demo
+
+**Video walkthrough:** https://youtu.be/CND4UTkRuYA
+
+### Screenshots
+
+Captured in Demo mode, so all values are **simulated** (scripted synthetic inputs), not measurements of a real person.
+
+| Mission Monitor (EPI gauge, emotion, pulse, alerts) | Ground Control console |
+|---|---|
+| ![Mission Monitor](docs/screenshots/mission-monitor.png) | ![Ground Control](docs/screenshots/ground-control.png) |
+
+| AI Companion | Bio-adaptive control and model status |
+|---|---|
+| ![AI Companion](docs/screenshots/ai-companion.png) | ![Bio-adaptive control and model status](docs/screenshots/bio-adaptive-model-status.png) |
+
 ## What is real, simulated, or not claimed
 
 | Item | Status |
