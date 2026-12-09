@@ -132,6 +132,27 @@ There is **no training code** by design: every model is pretrained or training-f
 
 ---
 
+## 🤖 Automation in this project
+
+Almost everything that can run by itself does, so a person only has to look at the dashboard.
+
+**At runtime**
+* 🔄 **Zero-touch sensing pipeline:** once the camera and mic start, frames and audio flow through detection, feature extraction, fusion and scoring automatically (about 5 Hz face, rolling 8 s windows for voice and pulse, 1 Hz telemetry). Each user gets a private pipeline that is created on demand and **cleaned up automatically once it has been idle for 30 minutes** (checked hourly).
+* 🚨 **Automatic alerting:** the policy engine watches the EPI and raises *self-assist* and *critical* alerts by itself (6 s and 12 s persistence, 60 s cooldown), then **notifies Ground Control automatically**. No one has to poll for problems.
+* 🧠 **Automatic fallbacks:** if a signal is unreliable the fusion drops it and re-weights, and if Ollama is not running the companion switches to the rule-based engine, so the system keeps working.
+* 🧹 **Automatic data retention:** an hourly background task removes old readings (default 90 days, `MAITRI_RETENTION_DAYS`).
+* 🔐 **Automatic security handling:** token refresh with rotation, account lockout after repeated failures, and an audit log entry for sensitive actions.
+* 🎬 **One-click demo mode:** scripted synthetic scenarios (calm, rising stress, recovery) run without any camera, microphone or hardware.
+
+**For setup and operation**
+* ⚡ `scripts/setup.ps1` builds the virtual environment, installs dependencies, builds the frontend and downloads the pretrained models in one command. `scripts/run.ps1` starts the app.
+* 🐳 `docker compose up -d --build` starts the app, PostgreSQL and the HTTPS proxy together, with `restart: unless-stopped` and health checks.
+* 🗄️ **Database migrations** (Alembic) run automatically at startup, and the first admin account is bootstrapped from `.env`.
+* 💾 `scripts/backup_db.ps1` makes timestamped, compressed PostgreSQL backups and prunes old ones (schedule it with Task Scheduler).
+* ✅ `pytest` runs the full test suite, and `scripts/smoke_test.py` runs an end-to-end check against a live server: login, create users, fire a demo alert, acknowledge it in Ground Control, download reports and verify data isolation.
+
+---
+
 ## ⚙️ Tech Stack
 
 * **Backend:** Python, FastAPI, SQLAlchemy, Alembic, WebSockets
