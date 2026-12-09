@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+data/
+models/*
+!models/README.md
+datasets/**/*
+!datasets/**/README.md
+reports/evaluation/*.json
+.env
+*.log
+.pip.log
+.server.log
+.dl_audio.log

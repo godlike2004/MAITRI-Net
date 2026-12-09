@@ -1,0 +1,74 @@
+# MAITRI production stack on one machine:  docker compose up -d --build
+# Requires a .env file (copy .env.example). Ollama (optional AI chat) runs on the HOST, not in a container.
+name: maitri
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: maitri
+      POSTGRES_USER: maitri
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maitri -d maitri"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [internal]            # never published to the host
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MAITRI_ENV: production
+      MAITRI_SECRET_KEY: ${MAITRI_SECRET_KEY:?set MAITRI_SECRET_KEY in .env (32+ random characters)}
+      MAITRI_DATABASE_URL: postgresql+psycopg://maitri:${POSTGRES_PASSWORD}@db:5432/maitri
+      MAITRI_COOKIE_SECURE: "true"
+      MAITRI_ALLOWED_ORIGINS: '["https://${MAITRI_HOST:-localhost}"]'
+      MAITRI_ADMIN_EMAIL: ${MAITRI_ADMIN_EMAIL:-}
+      MAITRI_ADMIN_PASSWORD: ${MAITRI_ADMIN_PASSWORD:-}
+      MAITRI_ADMIN_NAME: ${MAITRI_ADMIN_NAME:-Administrator}
+      MAITRI_RETENTION_DAYS: ${MAITRI_RETENTION_DAYS:-90}
+      MAITRI_OLLAMA_URL: ${MAITRI_OLLAMA_URL:-http://host.docker.internal:11434}
+      MAITRI_OLLAMA_MODEL: ${MAITRI_OLLAMA_MODEL:-llama3}
+      MAITRI_GROUND_CONTROL_URL: ${MAITRI_GROUND_CONTROL_URL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - models:/models              # pretrained weights; fill once with: docker compose run --rm backend python scripts/download_models.py
+      - appdata:/app/data
+    networks: [internal]
+
+  proxy:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on: [backend]
+    environment:
+      MAITRI_HOST: ${MAITRI_HOST:-localhost}
+    ports:
+      - "80:80"                     # redirects to HTTPS
+      - "443:443"
+    volumes:
+      - caddy_data:/data            # Caddy's local CA and certificates (keep: clients trust this CA)
+      - caddy_config:/config
+    networks: [internal]
+
+volumes:
+  pgdata:
+  models:
+  appdata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:
